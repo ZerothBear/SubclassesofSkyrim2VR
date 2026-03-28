@@ -1,0 +1,45 @@
+{
+    "mod_name":  "Subclasses of Skyrim 2 VR",
+    "version":  "0.1.0",
+    "generated_at_utc":  "2026-03-28T03:20:05Z",
+    "artifacts":  {
+                      "dll":  {
+                                  "path":  "Subclasses of Skyrim 2 VR\\SKSE\\Plugins\\SubclassesofSkyrimVR.dll",
+                                  "sha256":  "91AB8AC1DA688C2969657F51626ABA7CBC9B065F526FFF44B2221589ADB328DB"
+                              },
+                      "topology":  {
+                                       "path":  "Subclasses of Skyrim 2 VR\\SKSE\\Plugins\\SubclassesofSkyrimVR_Topology.json",
+                                       "sha256":  "5C6EDD47EBB3BA799438DBE600B59097AD9A649E4346DE8AC7B0688DEF6C4A89"
+                                   }
+                  },
+    "papyrus_sources":  [
+                            {
+                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\CSFVR_OpenTreeEffect.psc",
+                                "sha256":  "04E94B6C158BE2B9AD9CAE6433B805FA1C971A616555F995EC4781EC7080072D"
+                            },
+                            {
+                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\CSFVR_PerkClickProxy.psc",
+                                "sha256":  "9C9B7E391F550DA7E1C3DEEC00C2C9CBA9778331E62CF9E0ABCB5DEA221DBBB4"
+                            },
+                            {
+                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\CSFVR_PerkNode.psc",
+                                "sha256":  "B7187110F21FAE08A9E8EDF7D19CD1A88A7F7F97E6F8663BEEB9B145357CF11A"
+                            },
+                            {
+                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\CSFVR_PerkNodeController.psc",
+                                "sha256":  "F3D74188C3EB01B98BEAE4BAF74A5DD009C7D890C4CDC7824211DA39C0378FCC"
+                            },
+                            {
+                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\CSFVR_PerkTreeManager.psc",
+                                "sha256":  "88D4219FD60876F4DDE5CD393E0177CE2AA6A55CCA18A031613B323CEC2444B4"
+                            },
+                            {
+                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\CustomSkills.psc",
+                                "sha256":  "B6005BAB129701BD49107486108BB8905159DC379F5533316625B51DD86C1B08"
+                            },
+                            {
+                                "path":  "Subclasses of Skyrim 2 VR - MCM\\Scripts\\source\\SubclassesofSkyrimVRMCM.psc",
+                                "sha256":  "419F8DB2E820981FF7CD23E94E29D1B435F2B9CFF5B5A3FE77A34BE0DDD98C55"
+                            }
+                        ]
+}

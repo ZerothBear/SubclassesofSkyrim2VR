@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "treeName": "Destiny",
+  "presetName": "Example Warrior Build",
+  "perkPoints": 3,
+  "nodes": {
+    "0":  1,
+    "2":  1,
+    "5":  1,
+    "10": 1,
+    "17": 1
+  }
+}

@@ -1,0 +1,23 @@
+build/
+.xmake/
+.xmake-global/
+.vs/
+.vscode/
+*.user
+*.log
+*.pdb
+*.obj
+*.ilk
+*.ipch
+*.tmp
+*.bak
+$null
+tests (gitignore)/
+scripts/*.pex
+deploy/Data/Subclasses of Skyrim 2 VR/Scripts/*.pex
+deploy/Data/Subclasses of Skyrim 2 VR - MCM/Scripts/*.pex
+deploy/Data/Subclasses of Skyrim 2 VR/SKSE/Plugins/*.dll
+**/SubclassesofSkyrimVR_State.json
+**/SubclassesofSkyrimVR_History.jsonl
+**/SubclassesofSkyrimVR.log
+**/SubclassesofSkyrimVRMCM.ini
