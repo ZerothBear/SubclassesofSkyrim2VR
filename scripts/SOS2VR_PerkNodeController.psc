@@ -453,14 +453,14 @@ Function OnProxyActivated(Int aiNodeIndex, Bool abIsExitProxy, ObjectReference a
 	endif
 
 	if abIsExitProxy
-		CSFVR_PerkNode exitNode = ExitRef as CSFVR_PerkNode
+		SOS2VR_PerkNode exitNode = ExitRef as SOS2VR_PerkNode
 		if exitNode
 			exitNode.ActivateFromController(playerRef)
 		endif
 		return
 	endif
 
-	CSFVR_PerkNode node = GetNodeRuntimeRef(aiNodeIndex) as CSFVR_PerkNode
+	SOS2VR_PerkNode node = GetNodeRuntimeRef(aiNodeIndex) as SOS2VR_PerkNode
 	if node
 		node.ActivateFromController(playerRef)
 	endif
@@ -567,7 +567,7 @@ Function TakeDown()
 	endif
 
 	if ExitRef
-		CSFVR_PerkNode exitNode = ExitRef as CSFVR_PerkNode
+		SOS2VR_PerkNode exitNode = ExitRef as SOS2VR_PerkNode
 		if exitNode
 			exitNode.ClearRuntimeData()
 		endif
@@ -728,7 +728,7 @@ Function BuildNode(Int aiNodeIndex)
 	newNodeRef.SetMotionType(4, true)
 	newNodeRef.BlockActivation(false)
 
-	CSFVR_PerkNode nodeScript = newNodeRef as CSFVR_PerkNode
+	SOS2VR_PerkNode nodeScript = newNodeRef as SOS2VR_PerkNode
 	if nodeScript
 		nodeScript.InitializeNode( \
 			self, \
@@ -1103,7 +1103,7 @@ EndFunction
 
 Function BuildExitNode()
 	if ExitRef
-		CSFVR_PerkNode oldExit = ExitRef as CSFVR_PerkNode
+		SOS2VR_PerkNode oldExit = ExitRef as SOS2VR_PerkNode
 		if oldExit
 			oldExit.ClearRuntimeData()
 		endif
@@ -1129,7 +1129,7 @@ Function BuildExitNode()
 	ExitRef.SetMotionType(4, true)
 	ExitRef.BlockActivation(false)
 
-	CSFVR_PerkNode exitNode = ExitRef as CSFVR_PerkNode
+	SOS2VR_PerkNode exitNode = ExitRef as SOS2VR_PerkNode
 	if exitNode
 		exitNode.InitializeNode(self, -1, -1, None, None, 1, None, ExitMessage, None, None, None, true)
 	endif
@@ -1140,7 +1140,7 @@ EndFunction
 Function ClearNodeRef(Int aiNodeIndex)
 	ObjectReference nodeRef = GetNodeRuntimeRef(aiNodeIndex)
 	if nodeRef
-		CSFVR_PerkNode node = nodeRef as CSFVR_PerkNode
+		SOS2VR_PerkNode node = nodeRef as SOS2VR_PerkNode
 		if node
 			node.ClearRuntimeData()
 		endif
@@ -1402,7 +1402,7 @@ Function BuildNodeProxy(Int aiNodeIndex, ObjectReference akNodeMarker)
 	proxyRef.SetMotionType(4, true)
 	proxyRef.BlockActivation(false)
 
-	CSFVR_PerkClickProxy proxyScript = proxyRef as CSFVR_PerkClickProxy
+	SOS2VR_PerkClickProxy proxyScript = proxyRef as SOS2VR_PerkClickProxy
 	if proxyScript
 		proxyScript.AssignProxy(self, aiNodeIndex, false)
 	endif
@@ -1438,7 +1438,7 @@ Function BuildExitProxy(ObjectReference akExitMarker)
 	ExitProxyRef.SetMotionType(4, true)
 	ExitProxyRef.BlockActivation(false)
 
-	CSFVR_PerkClickProxy proxyScript = ExitProxyRef as CSFVR_PerkClickProxy
+	SOS2VR_PerkClickProxy proxyScript = ExitProxyRef as SOS2VR_PerkClickProxy
 	if proxyScript
 		proxyScript.AssignProxy(self, -1, true)
 	endif
@@ -2232,7 +2232,7 @@ Function ActivateFocusedNode()
 		return
 	endif
 
-	CSFVR_PerkNode node = GetSlotRef(FocusedNodeSlot) as CSFVR_PerkNode
+	SOS2VR_PerkNode node = GetSlotRef(FocusedNodeSlot) as SOS2VR_PerkNode
 	if !node
 		return
 	endif

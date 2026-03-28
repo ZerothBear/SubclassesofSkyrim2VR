@@ -33,9 +33,10 @@ SoS2VR sits between SoS2 (gameplay/progression authority) and the player:
 | `SOS2VR_CustomSkills.psc` | Native function declarations (API bridge) |
 | `SOS2VR_PerkTreeManager.psc` | Tree lifecycle, open/close, teleport, safety checks, controller pooling |
 | `SOS2VR_PerkNodeController.psc` | Node/edge spawning, focus, purchase, visual state, navigation |
-| `CSFVR_PerkNode.psc` | Per-node runtime logic |
-| `CSFVR_PerkClickProxy.psc` | VR activation proxy for node interaction |
+| `SOS2VR_PerkNode.psc` | Per-node runtime logic |
+| `SOS2VR_PerkClickProxy.psc` | VR activation proxy for node interaction |
 | `SOS2VR_OpenTreeEffect.psc` | Magic effect trigger for tree open |
+| `dar_sostreescript.psc` | Legacy SoS2 entry-effect compatibility override preserving prompt/reset flow |
 | `SubclassesofSkyrimVRMCM.psc` | Read-only SkyUI MCM showing current topology-backed tree status |
 
 ## Project Layout

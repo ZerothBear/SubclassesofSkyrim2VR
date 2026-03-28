@@ -1,4 +1,4 @@
-Scriptname CSFVR_PerkClickProxy extends ObjectReference
+Scriptname SOS2VR_PerkClickProxy extends ObjectReference
 
 SOS2VR_PerkNodeController Property Controller Auto Hidden
 Int Property TargetNodeIndex = -1 Auto Hidden

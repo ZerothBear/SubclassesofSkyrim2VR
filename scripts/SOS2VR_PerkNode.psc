@@ -1,4 +1,4 @@
-Scriptname CSFVR_PerkNode extends ObjectReference
+Scriptname SOS2VR_PerkNode extends ObjectReference
 
 SOS2VR_PerkNodeController Property Controller Auto Hidden
 Int Property NodeIndex = -1 Auto Hidden

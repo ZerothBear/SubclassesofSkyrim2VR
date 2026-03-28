@@ -60,12 +60,12 @@ If the `.pas` delete exception occurs, validate output file timestamps instead o
 
 When node rank, max-rank, topology query, or status export logic changes, recompile at least:
 
-- `CSFVR_PerkNode.psc`
+- `SOS2VR_PerkNode.psc`
 - `SOS2VR_PerkNodeController.psc`
 - `SubclassesofSkyrimVRMCM.psc` when MCM behavior changes
 
 Output targets:
 
-- `D:\Dev\Skyrim\Projects\Subclasses of Skyrim 2 VR\deploy\Data\Subclasses of Skyrim 2 VR\Scripts\CSFVR_PerkNode.pex`
+- `D:\Dev\Skyrim\Projects\Subclasses of Skyrim 2 VR\deploy\Data\Subclasses of Skyrim 2 VR\Scripts\SOS2VR_PerkNode.pex`
 - `D:\Dev\Skyrim\Projects\Subclasses of Skyrim 2 VR\deploy\Data\Subclasses of Skyrim 2 VR\Scripts\SOS2VR_PerkNodeController.pex`
 - `D:\Dev\Skyrim\Projects\Subclasses of Skyrim 2 VR\deploy\Data\Subclasses of Skyrim 2 VR - MCM\Scripts\SubclassesofSkyrimVRMCM.pex`

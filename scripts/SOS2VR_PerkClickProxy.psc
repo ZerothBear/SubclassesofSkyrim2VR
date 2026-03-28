@@ -1,11 +1,11 @@
-Scriptname CSFVR_PerkClickProxy extends ObjectReference
+Scriptname SOS2VR_PerkClickProxy extends ObjectReference
 
-CSFVR_PerkNodeController Property Controller Auto Hidden
+SOS2VR_PerkNodeController Property Controller Auto Hidden
 Int Property TargetNodeIndex = -1 Auto Hidden
 Bool Property IsExitProxy = false Auto Hidden
 Bool Property IsInitialized = false Auto Hidden
 
-Function AssignProxy(CSFVR_PerkNodeController akController, Int aiNodeIndex, Bool abIsExitProxy)
+Function AssignProxy(SOS2VR_PerkNodeController akController, Int aiNodeIndex, Bool abIsExitProxy)
 	Controller = akController
 	TargetNodeIndex = aiNodeIndex
 	IsExitProxy = abIsExitProxy

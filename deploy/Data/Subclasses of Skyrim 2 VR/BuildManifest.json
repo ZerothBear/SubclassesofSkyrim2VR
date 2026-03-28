@@ -1,7 +1,7 @@
 {
     "mod_name":  "Subclasses of Skyrim 2 VR",
     "version":  "0.1.0",
-    "generated_at_utc":  "2026-03-28T03:20:05Z",
+    "generated_at_utc":  "2026-03-28T18:00:12Z",
     "artifacts":  {
                       "dll":  {
                                   "path":  "Subclasses of Skyrim 2 VR\\SKSE\\Plugins\\SubclassesofSkyrimVR.dll",
@@ -14,32 +14,36 @@
                   },
     "papyrus_sources":  [
                             {
-                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\CSFVR_OpenTreeEffect.psc",
-                                "sha256":  "04E94B6C158BE2B9AD9CAE6433B805FA1C971A616555F995EC4781EC7080072D"
+                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\dar_sostreescript.psc",
+                                "sha256":  "02F826EC13A091EB9A7B54CB0AFC9453616D8CC045206BD1D506856139581BFF"
                             },
                             {
-                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\CSFVR_PerkClickProxy.psc",
-                                "sha256":  "9C9B7E391F550DA7E1C3DEEC00C2C9CBA9778331E62CF9E0ABCB5DEA221DBBB4"
+                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\SOS2VR_CustomSkills.psc",
+                                "sha256":  "E02B360393247994D0D2CFBE5D97AFF3C78FFF1C4C99C75717C51EAF84F30AB5"
                             },
                             {
-                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\CSFVR_PerkNode.psc",
-                                "sha256":  "B7187110F21FAE08A9E8EDF7D19CD1A88A7F7F97E6F8663BEEB9B145357CF11A"
+                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\SOS2VR_OpenTreeEffect.psc",
+                                "sha256":  "9E6FA90D951C55CB6FACCFA33B2E973F0788FC17FE39AA9A9801168EE89DDA35"
                             },
                             {
-                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\CSFVR_PerkNodeController.psc",
-                                "sha256":  "F3D74188C3EB01B98BEAE4BAF74A5DD009C7D890C4CDC7824211DA39C0378FCC"
+                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\SOS2VR_PerkClickProxy.psc",
+                                "sha256":  "EFEC4BE79D58AD8CB6417BA6B778AF41A5E115E38BB4F1F97B8BF95986D6CBB3"
                             },
                             {
-                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\CSFVR_PerkTreeManager.psc",
-                                "sha256":  "88D4219FD60876F4DDE5CD393E0177CE2AA6A55CCA18A031613B323CEC2444B4"
+                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\SOS2VR_PerkNode.psc",
+                                "sha256":  "E67A19A4DEC65E5525D616AF161DECEE1CDDAEF306F44CCFB2444B5C7FE085BE"
                             },
                             {
-                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\CustomSkills.psc",
-                                "sha256":  "B6005BAB129701BD49107486108BB8905159DC379F5533316625B51DD86C1B08"
+                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\SOS2VR_PerkNodeController.psc",
+                                "sha256":  "61BC9F408EFF189BDD810D5C37B09CDCC29B332E1B842D78DFAFBAA4E84AAA93"
+                            },
+                            {
+                                "path":  "Subclasses of Skyrim 2 VR\\Scripts\\source\\SOS2VR_PerkTreeManager.psc",
+                                "sha256":  "8DD8113446915F435D1A832AAE708FEC20A700292AF037A92BDF33E4C9D78FB8"
                             },
                             {
                                 "path":  "Subclasses of Skyrim 2 VR - MCM\\Scripts\\source\\SubclassesofSkyrimVRMCM.psc",
-                                "sha256":  "419F8DB2E820981FF7CD23E94E29D1B435F2B9CFF5B5A3FE77A34BE0DDD98C55"
+                                "sha256":  "2C81493277195CE1268197AC4C7AACB16F3D446E778457F2080DDB6EAC5854BF"
                             }
                         ]
 }

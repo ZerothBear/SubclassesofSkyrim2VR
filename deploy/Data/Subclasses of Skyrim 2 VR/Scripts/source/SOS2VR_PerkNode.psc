@@ -1,6 +1,6 @@
-Scriptname CSFVR_PerkNode extends ObjectReference
+Scriptname SOS2VR_PerkNode extends ObjectReference
 
-CSFVR_PerkNodeController Property Controller Auto Hidden
+SOS2VR_PerkNodeController Property Controller Auto Hidden
 Int Property NodeIndex = -1 Auto Hidden
 Int Property ParentNodeIndex = -1 Auto Hidden
 GlobalVariable Property RankGlobal Auto Hidden
@@ -14,7 +14,7 @@ Message Property ConfirmMessage Auto Hidden
 Bool Property IsExitNode = false Auto Hidden
 Bool Property IsInitialized = false Auto Hidden
 
-Function InitializeNode(CSFVR_PerkNodeController akController, Int aiNodeIndex, Int aiParentNodeIndex, GlobalVariable akRankGlobal, GlobalVariable akMaxRankGlobal, Int aiMaxRankValue, GlobalVariable akPerkPointsGlobal, Message akPerkDescription, Message akSkillDescription, Message akLockedMessage, Message akConfirmMessage, Bool abIsExitNode = false)
+Function InitializeNode(SOS2VR_PerkNodeController akController, Int aiNodeIndex, Int aiParentNodeIndex, GlobalVariable akRankGlobal, GlobalVariable akMaxRankGlobal, Int aiMaxRankValue, GlobalVariable akPerkPointsGlobal, Message akPerkDescription, Message akSkillDescription, Message akLockedMessage, Message akConfirmMessage, Bool abIsExitNode = false)
 	Debug.Trace("[CSFVR] PerkNode.InitializeNode: index=" + aiNodeIndex + " exit=" + abIsExitNode)
 	Controller = akController
 	NodeIndex = aiNodeIndex

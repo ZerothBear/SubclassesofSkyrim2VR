@@ -1,4 +1,4 @@
-Scriptname CSFVR_PerkTreeManager extends Quest
+Scriptname SOS2VR_PerkTreeManager extends Quest
 
 ; Event filter
 String Property SkillIdFilter = "Destiny" Auto
@@ -68,7 +68,7 @@ Event OnPlayerLoadGame()
 EndEvent
 
 Function ApplyRuntimeSettings()
-	Bool iniDisableTAA = CustomSkills.GetDisableTAAWhileTreeOpen()
+	Bool iniDisableTAA = SOS2VR_CustomSkills.GetDisableTAAWhileTreeOpen()
 	DisableTAAWhileTreeOpen = iniDisableTAA
 	Debug.Trace("[CSFVR] Runtime setting: DisableTAAWhileTreeOpen=" + iniDisableTAA)
 EndFunction
@@ -187,7 +187,7 @@ Function OpenTree(String asSkillId)
 	Debug.Trace("[CSFVR] Cell transition complete after " + (waitCount * 0.1) + " seconds")
 
 	; Extra settle frame — let position sync
-	CSFVR_PerkNodeController pooledController = ActiveControllerRef as CSFVR_PerkNodeController
+	SOS2VR_PerkNodeController pooledController = ActiveControllerRef as SOS2VR_PerkNodeController
 	Bool isWarmOpen = pooledController != None && EnableControllerPooling && pooledController.IsInStandby && pooledController.HasUsableWarmPool()
 	if !isWarmOpen || !SkipOpenSettleWaitWhenPrewarmed
 		Float settleWait = OpenSettleWaitSeconds
@@ -197,9 +197,9 @@ Function OpenTree(String asSkillId)
 		endif
 	endif
 
-	CSFVR_PerkNodeController controller = ResolveControllerRef(true)
+	SOS2VR_PerkNodeController controller = ResolveControllerRef(true)
 	if !controller
-		Debug.Trace("[CSFVR] ERROR: Failed to cast controller to CSFVR_PerkNodeController!")
+		Debug.Trace("[CSFVR] ERROR: Failed to cast controller to SOS2VR_PerkNodeController!")
 		if ActiveControllerRef
 			ActiveControllerRef.DisableNoWait()
 			ActiveControllerRef.Delete()
@@ -254,13 +254,13 @@ Function ForceCloseTree()
 EndFunction
 
 Function RefreshStatusSnapshot()
-	CSFVR_PerkNodeController controller = ResolveControllerRef(false)
+	SOS2VR_PerkNodeController controller = ResolveControllerRef(false)
 	if controller && controller.RefreshStatusSnapshot()
 		Debug.Trace("[CSFVR] Refreshed status snapshot from pooled controller")
 		return
 	endif
 
-	CustomSkills.ClearCurrentProgressSnapshot()
+	SOS2VR_CustomSkills.ClearCurrentProgressSnapshot()
 	Debug.Trace("[CSFVR] Cleared stale status snapshot")
 EndFunction
 
@@ -277,7 +277,7 @@ Function CloseTreeInternal(Bool abTeleportPlayerBack)
 	endif
 
 	if ActiveControllerRef
-		CSFVR_PerkNodeController controller = ActiveControllerRef as CSFVR_PerkNodeController
+		SOS2VR_PerkNodeController controller = ActiveControllerRef as SOS2VR_PerkNodeController
 		if controller
 			controller.UsePersistentPool = EnableControllerPooling
 			if EnableControllerPooling
@@ -338,7 +338,7 @@ Function PrewarmControllerIfNeeded()
 		return
 	endif
 
-	CSFVR_PerkNodeController controller = ResolveControllerRef(true)
+	SOS2VR_PerkNodeController controller = ResolveControllerRef(true)
 	if !controller
 		Debug.Trace("[CSFVR] Prewarm skipped: unable to resolve controller")
 		return
@@ -349,9 +349,9 @@ Function PrewarmControllerIfNeeded()
 	Debug.Trace("[CSFVR] Controller prewarm complete")
 EndFunction
 
-CSFVR_PerkNodeController Function ResolveControllerRef(Bool abAllowSpawn)
+SOS2VR_PerkNodeController Function ResolveControllerRef(Bool abAllowSpawn)
 	if ActiveControllerRef
-		CSFVR_PerkNodeController existingController = ActiveControllerRef as CSFVR_PerkNodeController
+		SOS2VR_PerkNodeController existingController = ActiveControllerRef as SOS2VR_PerkNodeController
 		if existingController
 			return existingController
 		endif
@@ -371,7 +371,7 @@ CSFVR_PerkNodeController Function ResolveControllerRef(Bool abAllowSpawn)
 	Debug.Trace("[CSFVR] Spawning controller at TreeSpawnMarker")
 	ActiveControllerRef = TreeSpawnMarker.PlaceAtMe(NodeControllerActivator)
 	Debug.Trace("[CSFVR] Controller spawned: " + ActiveControllerRef)
-	return ActiveControllerRef as CSFVR_PerkNodeController
+	return ActiveControllerRef as SOS2VR_PerkNodeController
 EndFunction
 
 Function ApplyTreeTAAOverride()
@@ -382,9 +382,9 @@ Function ApplyTreeTAAOverride()
 		return
 	endif
 
-	SavedTAAState = CustomSkills.GetTAAEnabled()
+	SavedTAAState = SOS2VR_CustomSkills.GetTAAEnabled()
 	HasSavedTAAState = true
-	CustomSkills.SetTAAEnabled(false)
+	SOS2VR_CustomSkills.SetTAAEnabled(false)
 	Debug.Trace("[CSFVR] TAA override applied (saved=" + SavedTAAState + ", new=false)")
 EndFunction
 
@@ -396,7 +396,7 @@ Function RestoreTreeTAAState()
 		return
 	endif
 
-	CustomSkills.SetTAAEnabled(SavedTAAState)
+	SOS2VR_CustomSkills.SetTAAEnabled(SavedTAAState)
 	Debug.Trace("[CSFVR] TAA restored to " + SavedTAAState)
 	HasSavedTAAState = false
 EndFunction

@@ -18,8 +18,8 @@ This checklist tracked the migration from flat-menu SoS2 to VR-native 3D tree ru
 - [x] Port tree runtime scripts:
   - `SOS2VR_PerkTreeManager.psc`
   - `SOS2VR_PerkNodeController.psc`
-  - `CSFVR_PerkNode.psc`
-  - `CSFVR_PerkClickProxy.psc`
+  - `SOS2VR_PerkNode.psc`
+  - `SOS2VR_PerkClickProxy.psc`
   - `SOS2VR_OpenTreeEffect.psc`
   - `SubclassesofSkyrimVRMCM.psc`
 - [x] Compile Papyrus scripts for VR runtime

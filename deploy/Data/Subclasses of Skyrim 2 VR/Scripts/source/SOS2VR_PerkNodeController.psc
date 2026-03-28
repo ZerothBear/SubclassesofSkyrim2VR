@@ -1,5 +1,5 @@
 
-Scriptname CSFVR_PerkNodeController extends ObjectReference
+Scriptname SOS2VR_PerkNodeController extends ObjectReference
 
 ; Legacy layout (v1)
 ObjectReference Property Node0PositionRef Auto
@@ -96,7 +96,7 @@ Int Property ExitNeighborRight = -1 Auto
 Int Property NeighborExitSentinel = -2 Auto
 
 ; Runtime
-CSFVR_PerkTreeManager Property Manager Auto Hidden
+SOS2VR_PerkTreeManager Property Manager Auto Hidden
 String Property SkillId = "" Auto Hidden
 ObjectReference Property Node0Ref Auto Hidden
 ObjectReference Property Node1Ref Auto Hidden
@@ -144,7 +144,7 @@ Int Property ThumbstickBackKey = -1 Auto Hidden
 Bool Property ThumbstickKeysDiscovered = false Auto Hidden
 Int Property DiagPollCount = 0 Auto Hidden
 
-Function AssignManager(CSFVR_PerkTreeManager akManager, String asSkillId)
+Function AssignManager(SOS2VR_PerkTreeManager akManager, String asSkillId)
 	Manager = akManager
 	SkillId = asSkillId
 EndFunction
@@ -157,7 +157,7 @@ Function InitializeTreeForPrewarm()
 	InitializeTreeInternal(false)
 EndFunction
 
-Function PrewarmTreeSession(CSFVR_PerkTreeManager akManager, String asSkillId)
+Function PrewarmTreeSession(SOS2VR_PerkTreeManager akManager, String asSkillId)
 	AssignManager(akManager, asSkillId)
 
 	if !HasBuiltPersistentTree
@@ -174,7 +174,7 @@ Function PrewarmTreeSession(CSFVR_PerkTreeManager akManager, String asSkillId)
 	EnterStandbyMode()
 EndFunction
 
-Function OpenTreeSession(CSFVR_PerkTreeManager akManager, String asSkillId)
+Function OpenTreeSession(SOS2VR_PerkTreeManager akManager, String asSkillId)
 	AssignManager(akManager, asSkillId)
 
 	if IsTearingDown
@@ -280,7 +280,7 @@ Bool Function InitializeNativeTreeSession()
 	Int[] maxRankSnapshot = BuildNodeMaxRankSnapshot(nodeTotal)
 	Int[] unlockRuleSnapshot = BuildNodeUnlockRuleSnapshot(nodeTotal)
 
-	NativeTreeSessionReady = CustomSkills.ConfigureTreeSession( \
+	NativeTreeSessionReady = SOS2VR_CustomSkills.ConfigureTreeSession( \
 		self, \
 		UseArrayFormat, \
 		UseNeighborNavigation, \
@@ -380,12 +380,12 @@ Function SyncNativeTreeProgress()
 		i += 1
 	endwhile
 
-	CustomSkills.SyncTreeProgress(self, nodeRanks, GetCurrentPerkPoints())
+	SOS2VR_CustomSkills.SyncTreeProgress(self, nodeRanks, GetCurrentPerkPoints())
 EndFunction
 
 Function ShutdownNativeTreeSession()
 	if NativeTreeSessionReady
-		CustomSkills.ClearTreeSession(self)
+		SOS2VR_CustomSkills.ClearTreeSession(self)
 	endif
 	NativeTreeSessionReady = false
 EndFunction
@@ -453,14 +453,14 @@ Function OnProxyActivated(Int aiNodeIndex, Bool abIsExitProxy, ObjectReference a
 	endif
 
 	if abIsExitProxy
-		CSFVR_PerkNode exitNode = ExitRef as CSFVR_PerkNode
+		SOS2VR_PerkNode exitNode = ExitRef as SOS2VR_PerkNode
 		if exitNode
 			exitNode.ActivateFromController(playerRef)
 		endif
 		return
 	endif
 
-	CSFVR_PerkNode node = GetNodeRuntimeRef(aiNodeIndex) as CSFVR_PerkNode
+	SOS2VR_PerkNode node = GetNodeRuntimeRef(aiNodeIndex) as SOS2VR_PerkNode
 	if node
 		node.ActivateFromController(playerRef)
 	endif
@@ -514,7 +514,7 @@ EndFunction
 
 Bool Function CanPurchaseNode(Int aiNodeIndex)
 	if NativeTreeSessionReady
-		return CustomSkills.CanPurchaseNodeNative(self, aiNodeIndex)
+		return SOS2VR_CustomSkills.CanPurchaseNodeNative(self, aiNodeIndex)
 	endif
 
 	if !IsValidNodeIndex(aiNodeIndex)
@@ -567,7 +567,7 @@ Function TakeDown()
 	endif
 
 	if ExitRef
-		CSFVR_PerkNode exitNode = ExitRef as CSFVR_PerkNode
+		SOS2VR_PerkNode exitNode = ExitRef as SOS2VR_PerkNode
 		if exitNode
 			exitNode.ClearRuntimeData()
 		endif
@@ -728,7 +728,7 @@ Function BuildNode(Int aiNodeIndex)
 	newNodeRef.SetMotionType(4, true)
 	newNodeRef.BlockActivation(false)
 
-	CSFVR_PerkNode nodeScript = newNodeRef as CSFVR_PerkNode
+	SOS2VR_PerkNode nodeScript = newNodeRef as SOS2VR_PerkNode
 	if nodeScript
 		nodeScript.InitializeNode( \
 			self, \
@@ -1073,7 +1073,7 @@ EndFunction
 ; may have changed from locked to available after the parent was purchased).
 Function RebuildChildNodes(Int aiParentIndex)
 	if NativeTreeSessionReady
-		Int[] childNodes = CustomSkills.GetChildNodesNative(self, aiParentIndex)
+		Int[] childNodes = SOS2VR_CustomSkills.GetChildNodesNative(self, aiParentIndex)
 		Int childCount = childNodes.Length
 		Int childCursor = 0
 		while childCursor < childCount
@@ -1103,7 +1103,7 @@ EndFunction
 
 Function BuildExitNode()
 	if ExitRef
-		CSFVR_PerkNode oldExit = ExitRef as CSFVR_PerkNode
+		SOS2VR_PerkNode oldExit = ExitRef as SOS2VR_PerkNode
 		if oldExit
 			oldExit.ClearRuntimeData()
 		endif
@@ -1129,7 +1129,7 @@ Function BuildExitNode()
 	ExitRef.SetMotionType(4, true)
 	ExitRef.BlockActivation(false)
 
-	CSFVR_PerkNode exitNode = ExitRef as CSFVR_PerkNode
+	SOS2VR_PerkNode exitNode = ExitRef as SOS2VR_PerkNode
 	if exitNode
 		exitNode.InitializeNode(self, -1, -1, None, None, 1, None, ExitMessage, None, None, None, true)
 	endif
@@ -1140,7 +1140,7 @@ EndFunction
 Function ClearNodeRef(Int aiNodeIndex)
 	ObjectReference nodeRef = GetNodeRuntimeRef(aiNodeIndex)
 	if nodeRef
-		CSFVR_PerkNode node = nodeRef as CSFVR_PerkNode
+		SOS2VR_PerkNode node = nodeRef as SOS2VR_PerkNode
 		if node
 			node.ClearRuntimeData()
 		endif
@@ -1153,7 +1153,7 @@ EndFunction
 
 Int Function GetNodeState(Int aiNodeIndex)
 	if NativeTreeSessionReady
-		return CustomSkills.GetNodeStateNative(self, aiNodeIndex)
+		return SOS2VR_CustomSkills.GetNodeStateNative(self, aiNodeIndex)
 	endif
 
 	if GetNodeRank(aiNodeIndex) > 0
@@ -1402,7 +1402,7 @@ Function BuildNodeProxy(Int aiNodeIndex, ObjectReference akNodeMarker)
 	proxyRef.SetMotionType(4, true)
 	proxyRef.BlockActivation(false)
 
-	CSFVR_PerkClickProxy proxyScript = proxyRef as CSFVR_PerkClickProxy
+	SOS2VR_PerkClickProxy proxyScript = proxyRef as SOS2VR_PerkClickProxy
 	if proxyScript
 		proxyScript.AssignProxy(self, aiNodeIndex, false)
 	endif
@@ -1438,7 +1438,7 @@ Function BuildExitProxy(ObjectReference akExitMarker)
 	ExitProxyRef.SetMotionType(4, true)
 	ExitProxyRef.BlockActivation(false)
 
-	CSFVR_PerkClickProxy proxyScript = ExitProxyRef as CSFVR_PerkClickProxy
+	SOS2VR_PerkClickProxy proxyScript = ExitProxyRef as SOS2VR_PerkClickProxy
 	if proxyScript
 		proxyScript.AssignProxy(self, -1, true)
 	endif
@@ -1833,7 +1833,7 @@ EndFunction
 
 Bool Function IsNodeUnlockedByRule(Int aiNodeIndex)
 	if NativeTreeSessionReady
-		return CustomSkills.IsNodeUnlockedNative(self, aiNodeIndex)
+		return SOS2VR_CustomSkills.IsNodeUnlockedNative(self, aiNodeIndex)
 	endif
 
 	if !IsValidNodeIndex(aiNodeIndex)
@@ -1986,7 +1986,7 @@ EndFunction
 
 Int Function ResolveNeighborSlot(Int aiCurrentSlot, Int aiDirection)
 	if NativeTreeSessionReady
-		return CustomSkills.ResolveNeighborSlotNative(self, aiCurrentSlot, aiDirection)
+		return SOS2VR_CustomSkills.ResolveNeighborSlotNative(self, aiCurrentSlot, aiDirection)
 	endif
 
 	if !UseArrayFormat || !UseNeighborNavigation
@@ -2232,7 +2232,7 @@ Function ActivateFocusedNode()
 		return
 	endif
 
-	CSFVR_PerkNode node = GetSlotRef(FocusedNodeSlot) as CSFVR_PerkNode
+	SOS2VR_PerkNode node = GetSlotRef(FocusedNodeSlot) as SOS2VR_PerkNode
 	if !node
 		return
 	endif

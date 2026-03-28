@@ -121,9 +121,9 @@ Event OnOptionSelect(Int a_option)
 EndEvent
 
 Function CacheRuntimeState()
-	_topologyLoaded = CustomSkills.IsTopologyLoaded()
-	_hasSnapshot = CustomSkills.HasCurrentProgressSnapshot()
-	_tierCount = CustomSkills.GetSelectionTierCount()
+	_topologyLoaded = SOS2VR_CustomSkills.IsTopologyLoaded()
+	_hasSnapshot = SOS2VR_CustomSkills.HasCurrentProgressSnapshot()
+	_tierCount = SOS2VR_CustomSkills.GetSelectionTierCount()
 	If _tierCount < 0
 		_tierCount = 0
 	ElseIf _tierCount > 7
@@ -139,33 +139,33 @@ Function CacheRuntimeState()
 	Int i = 0
 	While i < _tierCount
 		Int tierOrdinal = i + 1
-		_tierDisplayNames[i] = CustomSkills.GetSelectionTierDisplayName(tierOrdinal)
+		_tierDisplayNames[i] = SOS2VR_CustomSkills.GetSelectionTierDisplayName(tierOrdinal)
 		If _tierDisplayNames[i] == ""
 			_tierDisplayNames[i] = "Tier " + tierOrdinal
 		EndIf
 
-		_tierSelectedNames[i] = CustomSkills.GetSelectionTierSelectedNodeName(tierOrdinal)
+		_tierSelectedNames[i] = SOS2VR_CustomSkills.GetSelectionTierSelectedNodeName(tierOrdinal)
 		If _tierSelectedNames[i] == ""
 			_tierSelectedNames[i] = "None"
 		EndIf
 
-		_tierDescriptions[i] = CustomSkills.GetSelectionTierSelectedNodeDescription(tierOrdinal)
+		_tierDescriptions[i] = SOS2VR_CustomSkills.GetSelectionTierSelectedNodeDescription(tierOrdinal)
 		If _tierDescriptions[i] == ""
 			_tierDescriptions[i] = "No perk in this tier has been selected yet."
 		EndIf
 
-		_tierSelectedEarned[i] = CustomSkills.IsSelectionTierSelectedNodeEarned(tierOrdinal)
+		_tierSelectedEarned[i] = SOS2VR_CustomSkills.IsSelectionTierSelectedNodeEarned(tierOrdinal)
 		_tierOptionIds[i] = -1
 		i += 1
 	EndWhile
 
-	_pointsRemaining = CustomSkills.GetCurrentPointsRemaining()
-	_pointsSpent = CustomSkills.GetCurrentPointsSpent()
-	_pointsReceived = CustomSkills.GetCurrentPointsReceived()
-	_baselineRemaining = CustomSkills.GetCurrentBaselineRemainingPoints()
-	_activeNodeCount = CustomSkills.GetCurrentActiveNodeCount()
-	_earnedNodeCount = CustomSkills.GetCurrentEarnedNodeCount()
-	_updatedAtUTC = CustomSkills.GetCurrentSnapshotUpdatedAtUTC()
+	_pointsRemaining = SOS2VR_CustomSkills.GetCurrentPointsRemaining()
+	_pointsSpent = SOS2VR_CustomSkills.GetCurrentPointsSpent()
+	_pointsReceived = SOS2VR_CustomSkills.GetCurrentPointsReceived()
+	_baselineRemaining = SOS2VR_CustomSkills.GetCurrentBaselineRemainingPoints()
+	_activeNodeCount = SOS2VR_CustomSkills.GetCurrentActiveNodeCount()
+	_earnedNodeCount = SOS2VR_CustomSkills.GetCurrentEarnedNodeCount()
+	_updatedAtUTC = SOS2VR_CustomSkills.GetCurrentSnapshotUpdatedAtUTC()
 EndFunction
 
 Function BuildStatusPage()

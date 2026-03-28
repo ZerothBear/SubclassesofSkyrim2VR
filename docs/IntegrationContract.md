@@ -19,7 +19,7 @@ Required runtime units:
 - `SubclassesofSkyrim.esp`
 - `SubclassesofSkyrimVR.esp` (must load after `SubclassesofSkyrim.esp`)
 - SoS2VR SKSE DLL (Papyrus native provider for script name `SOS2VR_CustomSkills`)
-- SoS2VR Papyrus scripts (`SOS2VR_CustomSkills`, `SOS2VR_PerkTreeManager`, `SOS2VR_PerkNodeController`, `CSFVR_PerkNode`, and dependencies)
+- SoS2VR Papyrus scripts (`SOS2VR_CustomSkills`, `SOS2VR_PerkTreeManager`, `SOS2VR_PerkNodeController`, `SOS2VR_PerkNode`, and dependencies)
 - SoS2VR INI (`Data/SKSE/Plugins/<SoS2VRPlugin>.ini`)
 - SoS2VR topology JSON (`Data/SKSE/Plugins/SubclassesofSkyrimVR_Topology.json`)
 
@@ -41,6 +41,7 @@ Staged QA parity artifact:
   - refund cost calculation and gold removal
 - Open entry UX:
   - `dar_sostreescript` prompt flow and open call
+  - current VR package may override only the open-call target so it routes into `SOS2VR_CustomSkills` without changing SoS2 reset behavior
 - Class gameplay systems (spells, effects, perk list authority used by SoS2 reset logic)
 
 ### 3.2 SoS2VR Owns
@@ -155,6 +156,9 @@ This section lists authoring-time properties that must be wired in CK/xEdit for 
 
 #### `dar_sostreescript`
 
+Open-call note:
+- The active effect may remain attached to `dar_sostreescript`. In the VR-aligned version of this script, the open branch should call `SOS2VR_CustomSkills.OpenCustomSkillMenu("Destiny")`.
+
 | Property | Type | Required | Notes |
 |---|---|---:|---|
 | `SoSPerkPoints` | `GlobalVariable` | Yes | Shared perk point pool used by SoS2 and SoS2VR. |
@@ -236,7 +240,7 @@ Legacy/inactive properties retained on scripts for save safety:
 - `SkillDescriptionMessage`
 - `ConfirmUnlockMessage`
 
-#### `CSFVR_PerkNode`
+#### `SOS2VR_PerkNode`
 
 No CK/xEdit wiring is required directly for integration. Runtime properties are assigned by `SOS2VR_PerkNodeController` when node refs are spawned.
 
